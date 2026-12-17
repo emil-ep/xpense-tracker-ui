@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { apiCaller } from "../../api/apicaller";
 import { showToast } from "../../utils/ToastUtil";
+import { API_BASE_URL } from "../../api/ApiUrl";
 
 export default function Login() {
   const [isSignUp, setIsSignUp] = useState<boolean>(false);
@@ -76,7 +77,7 @@ export default function Login() {
   }, [navigate]);
 
   const handleGoogleLogin = () => {
-    const googleAuthUrl = `${process.env.REACT_APP_API_BASE_URL}/oauth2/authorization/google`;
+    const googleAuthUrl = `${API_BASE_URL}/oauth2/authorization/google`;
     window.location.href = googleAuthUrl;
   };
 
