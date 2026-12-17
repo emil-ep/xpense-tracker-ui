@@ -14,6 +14,7 @@ import { apiCaller } from "../../api/apicaller";
 import { showToast } from "../../utils/ToastUtil";
 import { logoutApi } from "../../api/authApi";
 import { fetchBankAccountTypes, fetchUserBankAccountsApi, upsertUserBankAccountApi } from "../../api/userBankAccountApi";
+import { API_BASE_URL } from "../../api/ApiUrl";
 
 const currencies = ['USD', 'EUR', 'INR', 'JPY', 'GBP'];
 const panelSx = { borderRadius: 4, border: '1px solid #e8ece7', boxShadow: '0 8px 24px rgba(35, 55, 43, .045)', bgcolor: '#fff' };
@@ -154,7 +155,7 @@ export default function Settings() {
     };
 
     const handleGoogleDriveLogin = () => {
-        const googleDriveAuthUrl = `${process.env.REACT_APP_API_BASE_URL}/oauth2/authorization/google?redirect_uri=${encodeURIComponent(window.location.origin + '/settings?driveConnected=true')}`;
+        const googleDriveAuthUrl = `${API_BASE_URL}/oauth2/authorization/google?redirect_uri=${encodeURIComponent(window.location.origin + '/settings?driveConnected=true')}`;
         window.location.href = googleDriveAuthUrl;
     }
 

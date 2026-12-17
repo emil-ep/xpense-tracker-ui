@@ -1,0 +1,3 @@
+window.__XPENSE_CONFIG__ = {
+  apiBaseUrl: "${REACT_APP_API_BASE_URL}"
+};
