@@ -12,7 +12,7 @@ import RotateRightTwoToneIcon from '@mui/icons-material/RotateRightTwoTone';
 
 
 import { AgGridReact } from 'ag-grid-react';
-import { Box, IconButton, Stack, TextField, Typography } from "@mui/material";
+import { Box, IconButton, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
 import TagPopper from "../../popper/TagPopper";
 import { apiCaller } from "../../../api/apicaller";
@@ -26,6 +26,7 @@ import AttachmentPreviewDialog from "../../popper/AttachmentPreviewDialog";
 import DeleteExpenseDialog from "../../popper/DeleteExpenseDialog";
 import { useBankAccount } from "../../../context/BankAccountContext";
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import AutoModeRoundedIcon from '@mui/icons-material/AutoModeRounded';
 
 interface TableProps {
     clazzName?: string;
@@ -403,10 +404,15 @@ export default function ExpenseTable(
         );
     };
 
+    const automatedExpenseCellRenderer = (props: any) => props.value
+        ? <Tooltip title="Automatically imported from email" arrow><AutoModeRoundedIcon aria-label="Automated expense" sx={{ color: '#5267a2', fontSize: 20, mt: 1.5 }} /></Tooltip>
+        : null;
+
     const headers: Object[] = [
         {field: "id", hide: true},
         {field: "transactionDate", headerName: 'Date', minWidth: 125, flex: 0.7},
         {field: "description", headerName: 'Description', minWidth: 180, flex: 1.4},
+        {field: "automatedExpense", headerName: 'Automated', minWidth: 105, maxWidth: 120, flex: 0.45, cellRenderer: automatedExpenseCellRenderer, sortable: true},
         {field: "type", headerName: 'Type', minWidth: 105, flex: 0.55},
         {field: "amount", headerName: 'Amount', minWidth: 130, flex: 0.7, valueFormatter: (params: any) => `${window.tracker?.userCurrency ?? ''} ${Number(params.value || 0).toLocaleString()}`},
         {
